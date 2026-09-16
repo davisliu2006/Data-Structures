@@ -5,12 +5,12 @@
 
 #include "test.hpp"
 #include "rng.hpp"
-#include "../avl_tree.hpp"
-#include "../binary_search_tree.hpp"
-#include "../deque.hpp"
-#include "../fenwick.hpp"
-#include "../segtree.hpp"
-#include "../trie.hpp"
+#include "../ds/avl_tree.hpp"
+#include "../ds/binary_search_tree.hpp"
+#include "../ds/deque.hpp"
+#include "../ds/fenwick.hpp"
+#include "../ds/segtree.hpp"
+#include "../ds/trie.hpp"
 
 using namespace std;
 

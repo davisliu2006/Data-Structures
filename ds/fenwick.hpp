@@ -8,7 +8,7 @@ namespace ds {
      */
     template <class type>
     struct fenwick {
-        static_assert(std::is_arithmetic<type>());
+        static_assert(std::is_arithmetic_v<type>);
 
         private:
         type* arr;
