@@ -1,4 +1,4 @@
-# Data_Structures
+# Data Structure Library
 
 C++ library for some common data structures.
 

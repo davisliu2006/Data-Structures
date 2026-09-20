@@ -13,6 +13,8 @@ namespace ds {
      */
     template <class type, class flags_t = int>
     struct binary_search_tree {
+        // NODE
+
         struct node {
             node* parent = NULL;
             node* left = NULL;
@@ -33,8 +35,12 @@ namespace ds {
                     val = val->left;
                     while (val->right) {val = val->right;}
                 } else {
+                    node* old = val;
                     val = val->parent;
-                    while (val->left == this) {val = val->parent;}
+                    while (val && val->left == old) {
+                        old = val;
+                        val = val->parent;
+                    }
                 }
                 return val;
             }
@@ -44,12 +50,18 @@ namespace ds {
                     val = val->right;
                     while (val->left) {val = val->left;}
                 } else {
+                    node* old = val;
                     val = val->parent;
-                    while (val->right == this) {val = val->parent;}
+                    while (val && val->right == old) {
+                        old = val;
+                        val = val->parent;
+                    }
                 }
                 return val;
             }
         };
+
+        // CLASS BODY
 
         template <int n>
         using context_t = std::array<node*,n>;
@@ -60,7 +72,7 @@ namespace ds {
             delete root;
         }
 
-        int size() const {return root->size;}
+        int size() const {return root? root->size : 0;}
         node* first_node() const {
             node* val = root;
             while (val->left) {val = val->left;}
@@ -229,6 +241,8 @@ namespace ds {
         static void copy_subtree(node* dst_par, node*& dst, node* src) {
             if (!src) {return;}
             dst = new node(dst_par, src->val);
+            dst->size = src->size;
+            dst->flags = src->flags;
             copy_subtree(dst, dst->left, src->left);
             copy_subtree(dst, dst->right, src->right);
         }

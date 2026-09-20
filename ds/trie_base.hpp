@@ -38,11 +38,10 @@ namespace ds {
 
         node* root;
 
-        protected:
+        public:
         trie_base() {root = new node(NULL, 0, false);}
         ~trie_base() {delete root;}
-    
-        public:
+
         node* find(const char* begin, int size, node* _root = NULL) {
             const char* end = begin+size;
             node* curr = (_root? _root : root);
@@ -86,6 +85,7 @@ namespace ds {
                 copy_subtree(dst, dst->children[i], src->children[i]);
             }
         }
+        public:
         trie_base(const trie_base& tr) {
             copy_subtree(NULL, root, tr.root);
         }
@@ -93,6 +93,16 @@ namespace ds {
             if (this == &tr) {return *this;}
             delete root;
             copy_subtree(NULL, root, tr.root);
+            return *this;
+        }
+        trie_base(trie_base&& tr) noexcept: root(tr.root) {
+            tr.root = NULL;
+        }
+        trie_base& operator =(trie_base&& tr) noexcept {
+            if (this == &tr) {return *this;}
+            delete root;
+            root = tr.root;
+            tr.root = NULL;
             return *this;
         }
     };

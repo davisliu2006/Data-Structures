@@ -101,8 +101,8 @@ namespace ds {
             return *this;
         }
         contig_deque(contig_deque&& dq) noexcept:
-        _capacity(dq._capacity), _size(dq._size), arr(dq.arr) {
-            dq._size = 0; dq._capacity = 0; dq._front = 0;
+        _front(dq._front), _size(dq._size), _capacity(dq._capacity), arr(dq.arr) {
+            dq._front = 0; dq._size = 0; dq._capacity = 0;
             dq.arr = NULL;
         }
         contig_deque& operator=(contig_deque&& dq) noexcept {
@@ -111,7 +111,7 @@ namespace ds {
             ::operator delete(arr);
             _front = dq._front; _size = dq._size; _capacity = dq._capacity;
             arr = dq.arr;   
-            dq._size = 0; dq._capacity = 0; dq._front = 0;
+            dq._front = 0; dq._size = 0; dq._capacity = 0;
             dq.arr = NULL;
             return *this;
         }

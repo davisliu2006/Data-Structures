@@ -1,8 +1,11 @@
 #pragma once
 
 #include <cassert>
-#include <functional>
+#include <cstdint>
+#include <type_traits>
 #include <vector>
+
+#include "heap_array.hpp"
 
 namespace ds {
     /**
@@ -10,7 +13,11 @@ namespace ds {
      */
     template <class type>
     struct segtree {
-        using ftype = std::function<type(const type&, const type&)>;
+        using ftype = std::conditional_t<
+            sizeof(type) <= sizeof(int64_t) && std::is_trivially_copyable_v<type>,
+            type (*)(type, type),
+            type (*)(const type&, const type&)
+        >;
 
         static int lnode(int x) {return x*2+1;}
         static int rnode(int x) {return x*2+2;}
@@ -23,16 +30,13 @@ namespace ds {
 
         private:
         ftype func;
-        type* tree;
+        heap_array<type> tree;
         int _size;
     
         public:
         segtree(int size, const ftype& func): _size(size), func(func) {
             int width = next_pow2(size);
-            tree = new type[width*2-1]();
-        }
-        ~segtree() {
-            delete[] tree;
+            tree = heap_array<type>(width*2-1);
         }
 
         private:
@@ -68,7 +72,7 @@ namespace ds {
         }
 
         public:
-        int size() const {return size;}
+        int size() const {return _size;}
         void build(const std::vector<type>& arr) {
             _build(arr, 0, 0, _size-1);
         }
